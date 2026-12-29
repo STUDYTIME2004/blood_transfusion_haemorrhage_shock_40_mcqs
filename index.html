@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Blood Transfusion, Haemorrhage &amp; Shock — 40 MCQs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --card: #161920;
+      --card-hover: #1d212b;
+      --border: #272c36;
+      --green: #22c55e;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: #f3f4f6;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272c36;
+      border-radius: 999px;
+    }
+
+    /* Animations */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlide 0.22s ease forwards;
+    }
+
+    /* Difficulty badge palettes */
+    .badge-easy {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+    }
+    .badge-moderate {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+    }
+    .badge-hard {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fbbf24;
+    }
+    .badge-hell {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+    }
+
+    /* Option button states */
+    .option-btn {
+      background: #12151b;
+      border: 1px solid #272c36;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #1d212b;
+      border-color: #3b4252;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.992);
+    }
+    .option-correct {
+      background: rgba(34, 197, 94, 0.14) !important;
+      border-color: rgba(34, 197, 94, 0.55) !important;
+    }
+    .option-wrong {
+      background: rgba(239, 68, 68, 0.14) !important;
+      border-color: rgba(239, 68, 68, 0.55) !important;
+    }
+    .option-dim {
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+  <!-- App Container -->
+  <div class="w-full max-w-3xl px-3 sm:px-5 pt-4 pb-16 flex flex-col gap-4">
+
+    <!-- Header -->
+    <header class="bg-[#161920] border border-[#272c36] rounded-2xl p-4 sm:p-5 flex flex-col gap-3 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+            Blood Transfusion, Haemorrhage &amp; Shock — 40 MCQs
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+            Dr. Ali Algurah • Surgery • Fluctuating Difficulty
+          </p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="px-3 py-1.5 rounded-full bg-[#0d0f12] border border-[#272c36] text-xs font-semibold text-zinc-200 whitespace-nowrap">
+            Score: <span id="headerScore" class="text-[#22c55e]">0</span> / <span id="headerAnswered">0</span>
+            <span class="text-zinc-500 ml-1">(/ 40)</span>
+          </div>
+          <button
+            id="openResultsBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-[#1d212b] hover:bg-[#272c36] border border-[#343b49] text-xs font-semibold text-zinc-100 transition cursor-pointer"
+          >
+            Results
+          </button>
+          <button
+            id="resetTriggerBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/35 text-xs font-semibold text-red-400 transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex justify-between text-[11px] font-medium text-zinc-400">
+          <span id="progressText">0 of 40 answered</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[#0d0f12] border border-[#272c36] overflow-hidden">
+          <div
+            id="progressBar"
+            class="h-full rounded-full transition-all duration-300"
+            style="width: 0%; background: linear-gradient(90deg, #22c55e, #3b82f6, #f59e0b, #ef4444);"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Mode Toggle & Filter/Jump Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#272c36]/80">
+        <!-- View Mode Toggle -->
+        <div class="inline-flex p-1 rounded-xl bg-[#0d0f12] border border-[#272c36]">
+          <button
+            id="modeSingleBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#1d212b] text-white"
+          >
+            Single Mode
+          </button>
+          <button
+            id="modeAllBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-zinc-200"
+          >
+            All / Scroll
+          </button>
+        </div>
+
+        <!-- Filter & Jump Drawer Toggle -->
+        <button
+          id="toggleFilterBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0d0f12] hover:bg-[#1d212b] border border-[#272c36] text-xs font-semibold text-zinc-200 transition cursor-pointer"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span id="filterBtnLabel">Filter / Jump (40)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Filter & Jump Panel -->
+    <section
+      id="filterJumpPanel"
+      class="hidden bg-[#161920] border border-[#272c36] rounded-2xl p-4 flex-col gap-4 shadow-lg animate-in"
+    >
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Difficulty Filter -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Filter by Difficulty</span>
+          <div id="difficultyFilters" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <!-- Status Filter -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Filter by Status</span>
+          <div id="statusFilters" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Numbered Jump Grid (1–40) -->
+      <div class="flex flex-col gap-2 pt-2 border-t border-[#272c36]">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+          <span class="uppercase tracking-wider">Jump to Question (1–40)</span>
+          <div class="flex items-center gap-3 font-medium">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#22c55e]/70 inline-block"></span>Correct</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#ef4444]/70 inline-block"></span>Wrong</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#272c36] inline-block"></span>Unanswered</span>
+          </div>
+        </div>
+        <div id="jumpGrid" class="grid grid-cols-8 sm:grid-cols-10 gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Filter Notice -->
+    <div id="emptyFilterNotice" class="hidden bg-[#161920] border border-[#272c36] rounded-2xl p-8 text-center flex-col items-center gap-3">
+      <p class="text-sm text-zinc-300 font-medium">No questions match your current difficulty/status filters.</p>
+      <button
+        id="clearFiltersBtn"
+        type="button"
+        class="px-4 py-2 rounded-full bg-white text-[#0d0f12] text-xs font-bold cursor-pointer hover:bg-zinc-200 transition"
+      >
+        Show All 40 Questions
+      </button>
+    </div>
+
+    <!-- Cards Container (Single or All/Scroll) -->
+    <main id="cardsContainer" class="flex flex-col gap-4"></main>
+
+    <!-- Single Mode Navigation Bar -->
+    <div id="singleNavBar" class="flex items-center justify-between gap-3 pt-1">
+      <button
+        id="prevBtn"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-[#161920] hover:bg-[#1d212b] border border-[#272c36] text-sm font-semibold text-zinc-200 disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer"
+      >
+        ← Prev
+      </button>
+      <span id="singleCounter" class="text-xs font-semibold text-zinc-400">1 / 40</span>
+      <button
+        id="nextBtn"
+        type="button"
+        class="px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-sm font-bold text-[#0d0f12] disabled:opacity-35 disabled:cursor-not-allowed transition cursor-pointer"
+      >
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- Results Summary Modal -->
+  <div id="resultsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#161920] border border-[#272c36] rounded-2xl p-6 flex flex-col gap-5 shadow-2xl animate-in">
+      <div class="flex items-start justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-white">Results Summary</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Blood Transfusion, Haemorrhage &amp; Shock</p>
+        </div>
+        <button id="closeResultsBtn" type="button" class="text-zinc-400 hover:text-white p-1 cursor-pointer" aria-label="Close results">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 bg-[#0d0f12] border border-[#272c36] rounded-2xl p-4">
+        <div class="w-20 h-20 rounded-full border-4 border-[#22c55e]/60 flex flex-col items-center justify-center shrink-0">
+          <span id="modalPct" class="text-xl font-extrabold text-white leading-none">0%</span>
+          <span class="text-[10px] text-zinc-400 mt-1">Accuracy</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="text-base font-bold text-white"><span id="modalScore">0</span> / 40 Correct</div>
+          <div class="text-xs text-zinc-400"><span id="modalAnswered">0</span> answered • <span id="modalUnanswered">40</span> remaining</div>
+          <div id="modalVerdict" class="text-xs font-semibold text-[#4ade80] mt-1"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5" id="modalBreakdown"></div>
+
+      <div class="flex gap-2.5 pt-1">
+        <button id="modalReviewWrongBtn" type="button" class="flex-1 py-2.5 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-semibold text-red-300 transition cursor-pointer">
+          Review Wrong
+        </button>
+        <button id="modalContinueBtn" type="button" class="flex-1 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-xs font-bold text-[#0d0f12] transition cursor-pointer">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#161920] border border-[#272c36] rounded-2xl p-6 flex flex-col gap-4 shadow-2xl animate-in">
+      <h2 class="text-base font-bold text-white">Reset All Progress?</h2>
+      <p class="text-xs text-zinc-400 leading-relaxed">
+        This will clear all saved answers, your score, and your current position for this 40-MCQ quiz. This cannot be undone.
+      </p>
+      <div class="flex gap-2.5 justify-end pt-1">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-full bg-[#0d0f12] hover:bg-[#1d212b] border border-[#272c36] text-xs font-semibold text-zinc-200 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-full bg-[#ef4444] hover:bg-red-600 text-xs font-bold text-white transition cursor-pointer">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "quiz_blood_shock_40_v1";
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        difficulty: "Moderate",
+        stem: "A unit of banked whole blood raises hemoglobin by approximately 1 g/dL, but has which of the following disadvantages regarding coagulation factors?",
+        options: [
+          "Poor in Factor II and IX",
+          "Poor in Factor VIII (though still contains II, VII, IX, and XI)",
+          "Completely lacks fibrinogen and albumin",
+          "Contains excess viable platelets after 48 hours"
+        ],
+        correct: 1,
+        hint: "One key labile clotting factor is lost rapidly in stored blood, while several others remain.",
+        explanation: "Banked whole blood is poor in platelets and Factor VIII, while still retaining Factors II, VII, IX, and XI. It also has low pH (acidosis) and hyperkalaemia."
+      },
+      {
+        id: 2,
+        difficulty: "Easy",
+        stem: "Normal blood pH is approximately:",
+        options: ["7.1", "7.25", "7.4", "7.55"],
+        correct: 2,
+        hint: "Slightly alkaline physiological baseline.",
+        explanation: "The lecture states normal pH of blood = 7.4; banked whole blood develops a low pH (acidosis)."
+      },
+      {
+        id: 3,
+        difficulty: "Hell",
+        stem: "A patient in massive trauma receives 12 units of cold banked whole blood over 6 hours. Besides hyperkalaemia-induced cardiac arrest from cold blood, which shift of the oxyhaemoglobin dissociation curve is caused by decreased 2,3-DPG and decreased temperature in stored blood?",
+        options: [
+          "Right shift (reduced affinity, easier O2 unloading)",
+          "Left shift (increased affinity, impaired O2 unloading)",
+          "No shift; only CO shifts it right",
+          "Biphasic shift with immediate methemoglobinemia"
+        ],
+        correct: 1,
+        hint: "Cold temperature + low 2,3-DPG makes hemoglobin hold onto oxygen tighter.",
+        explanation: "According to the oxyhaemoglobin dissociation curve in the lecture, decreased temperature, decreased 2,3-DPG, decreased [H+], and CO cause a LEFT shift (higher affinity for O2)."
+      },
+      {
+        id: 4,
+        difficulty: "Moderate",
+        stem: "Packed red cells are suspended in SAG-M solution containing Sodium chloride, Adenine, Glucose, and Mannitol. What is the standard volume and storage temperature/duration of one unit?",
+        options: [
+          "50 mL, room temp, 5 days",
+          "350 mL, 4°C, up to 35 days",
+          "500 mL, -30°C, up to 1 year",
+          "250 mL, 20°C, 24 hours"
+        ],
+        correct: 1,
+        hint: "Smaller volume than whole blood; refrigerated for roughly 5 weeks.",
+        explanation: "One unit of packed RBCs is 350 mL, stored at 4°C for up to 35 days in SAG-M."
+      },
+      {
+        id: 5,
+        difficulty: "Hard",
+        stem: "A patient with a history of severe hypersensitivity reactions to WBCs and platelets (buffy coat reaction) requires red cell transfusion. Which product is specifically indicated?",
+        options: [
+          "Fresh whole blood",
+          "Packed red cells in SAG-M",
+          "Washed red cells",
+          "Cryoprecipitate"
+        ],
+        correct: 2,
+        hint: "The buffy coat and supernatant plasma are aspirated and filtered out.",
+        explanation: "Washed red cells (aspirating buffy coat/plasma and passing through a white cell filter) are used for hypersensitivity to WBCs and platelets (buffy coat reaction)."
+      },
+      {
+        id: 6,
+        difficulty: "Easy",
+        stem: "Fresh whole blood is defined as blood administered within how many hours of donation (usually within 6 hours) to preserve platelets and coagulation?",
+        options: ["6 hours (strictly)", "24 hours", "48 hours", "7 days"],
+        correct: 1,
+        hint: "Within one day of donation.",
+        explanation: "Fresh whole blood is administered within 24 hours of donation (usually within 6 hours) to preserve platelets and coagulation factors."
+      },
+      {
+        id: 7,
+        difficulty: "Hard",
+        stem: "What is the shelf life and storage temperature of Platelet Concentrate, and after how many hours in stored whole blood are there NO viable platelets?",
+        options: [
+          "5 days at 4°C; none after 24 hrs",
+          "5 days at room temperature; none after 48 hrs",
+          "35 days at 4°C; none after 72 hrs",
+          "1 year at -30°C; none after 6 hrs"
+        ],
+        correct: 1,
+        hint: "Platelets cannot be refrigerated; think 2 days in stored whole blood.",
+        explanation: "Platelet concentrate has a shelf life of 5 days at room temperature (~50 mL/unit). No viable platelets remain in stored blood after 48 hrs."
+      },
+      {
+        id: 8,
+        difficulty: "Moderate",
+        stem: "To safely proceed with a major operation, platelet transfusion aims to keep the platelet count above what minimum threshold for proper coagulation?",
+        options: ["> 10,000", "> 20,000", "> 50,000", "> 150,000"],
+        correct: 2,
+        hint: "Lower than the normal range (150k–400k), sufficient for surgical haemostasis.",
+        explanation: "Normal platelet count is 150,000–400,000, but the aim for proper coagulation (e.g., major operation) is > 50,000."
+      },
+      {
+        id: 9,
+        difficulty: "Hell",
+        stem: "A patient with severe liver failure requires urgent surgery. You order Fresh Frozen Plasma (FFP). Which statement is TRUE regarding its preparation, storage, and post-thaw rule?",
+        options: [
+          "Separated within 24 hrs, frozen at -4°C for 5 years, discard after 12 hrs once thawed",
+          "Separated within 6 hrs, frozen at -30°C for up to 1 year, use immediately when thawed or discard after 4 hrs",
+          "Separated within 48 hrs, stored at room temp, does not require ABO compatibility",
+          "Contains only Factor VIII and fibrinogen; lacks albumin and immunoglobulins"
+        ],
+        correct: 1,
+        hint: "Exact numbers: 6 hrs, -30°C, 1 year, 4 hrs.",
+        explanation: "FFP is separated from fresh blood within 6 hrs, frozen at -30°C for up to 1 year, and must be used immediately when thawed or discarded after 4 hrs. It must be group and Rh-D compatible."
+      },
+      {
+        id: 10,
+        difficulty: "Easy",
+        stem: "Which blood product is a good plasma expander that transmits NEITHER hepatitis NOR HIV and comes in 4.5% and 20% preparations?",
+        options: [
+          "Fresh Frozen Plasma",
+          "Platelet concentrate",
+          "Human albumin",
+          "Cryoprecipitate"
+        ],
+        correct: 2,
+        hint: "Long shelf life, virus-safe plasma protein solution.",
+        explanation: "Human albumin (4.5% and 20%) is a good plasma expander and cannot transmit hepatitis or HIV."
+      },
+      {
+        id: 11,
+        difficulty: "Moderate",
+        stem: "In DIC and hypofibrinogenaemia, fibrinogen replacement aims to maintain the serum fibrinogen level above:",
+        options: ["50 mg/dL", "100 mg/dL", "250 mg/dL", "400 mg/dL"],
+        correct: 1,
+        hint: "Minimum safe target in mg/dL is a clean round hundred.",
+        explanation: "The lecture states fibrinogen in DIC/hypofibrinogenaemia should be maintained > 100 mg/dL."
+      },
+      {
+        id: 12,
+        difficulty: "Hard",
+        stem: "Which of the following is the classic triad/set of features of ABO/Rh blood incompatibility reaction highlighted in the lecture?",
+        options: [
+          "Bradycardia, hypothermia, constipation",
+          "Pain at transfusion site, dyspnea, flushing/itching/redness, jaundice, hematuria",
+          "Warm dry skin, pinpoint pupils, polyuria",
+          "Hypertension, normal urine output, leukocytosis only"
+        ],
+        correct: 1,
+        hint: "Think acute intravascular haemolysis signs + allergic/skin flushing.",
+        explanation: "Incompatibility presents with pain at the transfusion site, dyspnea, flushing/itching/redness, jaundice, and hematuria (RBC destruction)."
+      },
+      {
+        id: 13,
+        difficulty: "Easy",
+        stem: "What is the pre-operative haemoglobin threshold below which anaemia should generally be corrected pre-operatively according to the lecture?",
+        options: ["Hb < 12 g/dL", "Hb < 10 g/dL", "Hb < 7 g/dL", "Hb < 4 g/dL"],
+        correct: 2,
+        hint: "Classic restrictive transfusion trigger.",
+        explanation: "Pre-operative correction is indicated for anaemia when Hb < 7 g/dL."
+      },
+      {
+        id: 14,
+        difficulty: "Moderate",
+        stem: "For elective auto-transfusion (pre-operative autologous donation), up to how long before surgery can a patient donate their own blood?",
+        options: ["24 hours", "3 days", "3 weeks", "3 months"],
+        correct: 2,
+        hint: "Measured in weeks—less than the 35-day RBC storage limit.",
+        explanation: "In elective surgery, a patient can donate their own blood up to 3 weeks before surgery for auto-transfusion."
+      },
+      {
+        id: 15,
+        difficulty: "Easy",
+        stem: "One unit (500 mL) of blood in iso-transfusion should normally be transfused over:",
+        options: ["15–30 minutes", "1 hour", "3–4 hours", "12 hours"],
+        correct: 2,
+        hint: "Slow enough to avoid overload, fast enough to finish safely.",
+        explanation: "One unit (500 mL) of blood should be transfused over 3–4 hours."
+      },
+      {
+        id: 16,
+        difficulty: "Hard",
+        stem: "Compare the Long method and Short method of blood grouping and cross-matching:",
+        options: [
+          "Long takes 5–15 min; Short takes 1–2 hrs",
+          "Long takes 1–2 hrs (best, distinguishes minor group incompatibility); Short takes 5–15 min (emergencies)",
+          "Both take 4 hrs; Short uses donor serum and recipient RBCs",
+          "Neither is needed if Group AB+ is available"
+        ],
+        correct: 1,
+        hint: "Short mixes donor RBCs with recipient serum under a microscope for emergencies.",
+        explanation: "Long method takes 1–2 hrs and detects minor group incompatibility. Short method takes 5–15 min (donor RBCs + recipient serum) for emergencies."
+      },
+      {
+        id: 17,
+        difficulty: "Easy",
+        stem: "In extreme emergency cases where no time exists for cross-matching, which blood group can be given blindly?",
+        options: ["AB positive", "O negative", "A negative", "B positive"],
+        correct: 1,
+        hint: "Universal red cell donor.",
+        explanation: "Blood group O negative can be given blindly in very extreme emergency cases (rare)."
+      },
+      {
+        id: 18,
+        difficulty: "Moderate",
+        stem: "What is the first-line practical measure when starting a blood transfusion to detect incompatibility early?",
+        options: [
+          "Run the first unit wide open over 15 minutes",
+          "Run normal saline first to check cannula patency, then run blood slowly for the first 10 minutes",
+          "Give oral antibiotics before connecting the filter",
+          "Use the smallest 24G cannula to restrict flow"
+        ],
+        correct: 1,
+        hint: "Start with NS, then go slow for the first 10 minutes while watching closely.",
+        explanation: "Use a big cannula in a big vein with a filter chamber, flush with NS to confirm patency, run blood slowly for the first 10 minutes, and keep adrenaline + cortisone ready."
+      },
+      {
+        id: 19,
+        difficulty: "Hell",
+        stem: "A patient presents 5 hours after a laparoscopic cholecystectomy with sudden tachycardia, pallor, and hypotension. Which type of haemorrhage is MOST likely, and what are its classic causes?",
+        options: [
+          "Primary haemorrhage; due to direct knife injury",
+          "Reactionary haemorrhage; due to slipping of a ligature, dislodgement of a clot, or cessation of reflex vasospasm",
+          "Secondary haemorrhage; due to infection and sloughing of an arterial wall",
+          "Concealed haemorrhage; due to factor VIII deficiency exclusively"
+        ],
+        correct: 1,
+        hint: "Occurs within 24 hours (usually 4–6 hours) post-op.",
+        explanation: "Reactionary haemorrhage occurs within 24 hrs (usually 4–6 hrs) of primary haemorrhage, mainly due to ligature slipping, clot dislodgement, or cessation of reflex vasospasm."
+      },
+      {
+        id: 20,
+        difficulty: "Moderate",
+        stem: "Secondary haemorrhage typically occurs after how many days, and which surgical procedure is famously prone to it?",
+        options: [
+          "4–6 hours; thyroidectomy",
+          "7–14 days; anorectal wounds (e.g., haemorrhoidectomy)",
+          "24–48 hours; hernia repair",
+          "3–6 weeks; appendectomy"
+        ],
+        correct: 1,
+        hint: "1–2 weeks post-op due to infection and arterial wall sloughing.",
+        explanation: "Secondary haemorrhage occurs after 7–14 days due to infection and sloughing of an arterial wall, classically in anorectal wounds such as haemorrhoidectomy."
+      },
+      {
+        id: 21,
+        difficulty: "Easy",
+        stem: "Which of the following is an example of concealed (internal) haemorrhage that may later become revealed?",
+        options: [
+          "Bullet wound to the thigh skin",
+          "Knife cut to the forearm",
+          "Bleeding duodenal ulcer causing haematemesis/melaena",
+          "Scalp laceration"
+        ],
+        correct: 2,
+        hint: "Starts inside a hollow viscus or body cavity before exiting.",
+        explanation: "Internal/concealed haemorrhage can become revealed as haematemesis/melaena (bleeding DU), haematuria (ruptured kidney), or vaginal bleeding (APH/PPH)."
+      },
+      {
+        id: 22,
+        difficulty: "Hard",
+        stem: "A 70 kg trauma patient has lost 1000 mL of blood (20% blood volume). What are the expected Class II haemorrhage findings?",
+        options: [
+          "HR < 100, normal BP, UOP > 30 mL/hr, alert",
+          "HR 100–120, normal systolic / raised diastolic BP, decreased pulse pressure, UOP 20–30 mL/hr, anxious",
+          "HR 120–140, reduced BP, UOP 10–20 mL/hr, drowsy",
+          "HR > 140, very low BP, UOP < 10 mL/hr, unconscious"
+        ],
+        correct: 1,
+        hint: "750–1500 mL (15–30%): systolic still normal, diastolic rises compensatory.",
+        explanation: "Class II (750–1500 mL, 15–30%): HR 100–120, normal systolic/raised diastolic BP, ↓ pulse pressure, RR 20–30, UOP 20–30 mL/hr, cap refill > 2 sec, pale, anxious."
+      },
+      {
+        id: 23,
+        difficulty: "Hell",
+        stem: "In Class III vs Class IV haemorrhage, which parameter shift correctly distinguishes Class IV?",
+        options: [
+          "Blood loss 1500–2000 mL, UOP 10–20 mL/hr, drowsy",
+          "Blood loss > 2000 mL (>40%), thready/undetectable pulse > 140, RR > 35, UOP < 10 mL/hr, nil cap refill, unconscious",
+          "Normal capillary refill and alert mental status",
+          "Normal systolic BP with raised diastolic BP"
+        ],
+        correct: 1,
+        hint: "Class IV is immediately life-threatening (>40% loss).",
+        explanation: "Class IV (>2000 mL / >40%): very low BP, thready pulse > 140, RR > 35, UOP < 10 mL/hr, nil cap refill, pale/cold skin, unconscious."
+      },
+      {
+        id: 24,
+        difficulty: "Easy",
+        stem: "The '3P' principles to stop or minimize blood loss in haemorrhage are:",
+        options: [
+          "Pain control, Perfusion, Phlebotomy",
+          "Pressure/packing, Position/rest, Procedures (ligation/repair/excision)",
+          "Plasma, Platelets, Packed cells",
+          "Pulse, Pressure, Pupils"
+        ],
+        correct: 1,
+        hint: "Immediate bedside control progressing to operative control.",
+        explanation: "The 3Ps are Pressure & packing, Position & rest, and Procedures (ligation, repair, excision)."
+      },
+      {
+        id: 25,
+        difficulty: "Moderate",
+        stem: "Which of the following is classified as a CHEMICAL operative haemostatic agent in the lecture?",
+        options: [
+          "Cauterization / diathermy",
+          "Cryosurgery",
+          "Bone wax, Gelfoam, Oxycel, Surgicel, Avitene, adrenaline, skeletal muscle",
+          "Direct end-to-end anastomosis"
+        ],
+        correct: 2,
+        hint: "Thermal agents are cautery/cryosurgery; repair is anastomosis/patch.",
+        explanation: "Chemical agents include adrenaline, skeletal muscle (provides thrombokinase), synthetic substances (Gelfoam, Oxycel, Surgicel, Avitene), and bone wax."
+      },
+      {
+        id: 26,
+        difficulty: "Easy",
+        stem: "Shock is fundamentally defined as:",
+        options: [
+          "Any blood pressure below 120/80 mmHg",
+          "An acute haemodynamic disturbance causing reduction in capillary blood flow with poor tissue perfusion and anoxia",
+          "Loss of consciousness lasting less than 10 seconds",
+          "Isolated tachycardia with normal perfusion"
+        ],
+        correct: 1,
+        hint: "The common feature in all types of shock is poor tissue perfusion.",
+        explanation: "Shock is an acute haemodynamic disturbance causing reduced capillary blood flow, poor tissue perfusion, and anoxia."
+      },
+      {
+        id: 27,
+        difficulty: "Moderate",
+        stem: "Which type of shock is caused by sudden severe pain or emotional reaction leading to increased vagal tone, bradycardia, and vasodilatation of limb muscle and splanchnic veins?",
+        options: [
+          "Cardiogenic shock",
+          "Neurogenic shock",
+          "Vasovagal shock",
+          "Anaphylactic shock"
+        ],
+        correct: 2,
+        hint: "Increased vagal tone → bradycardia.",
+        explanation: "Vasovagal shock results from increased vagal tone → bradycardia + vasodilatation → cerebral hypoxia/unconsciousness."
+      },
+      {
+        id: 28,
+        difficulty: "Hard",
+        stem: "A patient with spinal cord transection develops hypotension, generalized vasodilatation, normal pulse rate, and warm dry skin. What is the diagnosis and initial positioning/treatment?",
+        options: [
+          "Hypovolaemic shock; restrict fluids",
+          "Neurogenic shock; Trendelenburg position, rapid fluids ± vasopressor drug",
+          "Cold septic shock; immediate amputation",
+          "Cardiogenic shock; diuretics only"
+        ],
+        correct: 1,
+        hint: "Interruption of the sympathetic nervous system.",
+        explanation: "Neurogenic shock (loss of sympathetic tone) presents with hypotension, normal pulse rate, and warm dry skin; treat cause, Trendelenburg position, rapid fluids ± vasopressors."
+      },
+      {
+        id: 29,
+        difficulty: "Moderate",
+        stem: "Which drugs are listed as positive inotropes for Cardiogenic shock in the lecture?",
+        options: [
+          "Chlorpheniramine and hydrocortisone",
+          "Dopamine or dobutamine",
+          "Atropine and morphine",
+          "Dextran and gelatin"
+        ],
+        correct: 1,
+        hint: "Two classic catecholamine inotropes starting with D.",
+        explanation: "Cardiogenic shock management includes treating the underlying cause and positive inotropic drugs (dopamine or dobutamine)."
+      },
+      {
+        id: 30,
+        difficulty: "Easy",
+        stem: "Which three drugs are classically listed for Anaphylactic shock in the lecture?",
+        options: [
+          "Insulin, furosemide, digoxin",
+          "Hydrocortisone (IV), chlorpheniramine (IM), adrenaline (bronchodilator)",
+          "Heparin, warfarin, aspirin",
+          "Cefazolin, gentamicin, metronidazole"
+        ],
+        correct: 1,
+        hint: "Steroid + antihistamine + bronchodilator.",
+        explanation: "Anaphylactic shock (e.g., penicillin, dextran, anaesthetics) is treated with IV hydrocortisone, IM chlorpheniramine, and adrenaline."
+      },
+      {
+        id: 31,
+        difficulty: "Hard",
+        stem: "Which criteria define Systemic Inflammatory Response Syndrome (SIRS)? (2 or more required)",
+        options: [
+          "Temp > 38°C or < 36°C; RR > 20 or PaCO2 < 32; HR > 90; WBC > 12,000, < 4,000, or > 10% bands",
+          "Temp > 39.5°C only; HR > 120; BP < 90/60",
+          "Hb < 7 g/dL; Platelets < 50,000; UOP < 10 mL/hr",
+          "Jaundice, ascites, and splenomegaly"
+        ],
+        correct: 0,
+        hint: "Four classic vital/WBC thresholds.",
+        explanation: "SIRS requires ≥ 2 of: Temp >38°C or <36°C, RR >20 or PaCO2 <32 mmHg, HR >90 bpm, WBC >12,000, <4,000, or >10% bands."
+      },
+      {
+        id: 32,
+        difficulty: "Hell",
+        stem: "Distinguish hyperdynamic (warm) septic shock from hypodynamic (cold) septic shock:",
+        options: [
+          "Warm has low CO and cold clammy skin; Cold has high CO and warm dry skin",
+          "Warm has abnormal/increased CO, tachycardia, warm dry skin, capillary leak; Cold develops later with severe hypovolaemia, reduced CO, tachycardia, vasoconstriction, and end-organ failure (shock lung, ATN, brain death)",
+          "Warm is caused only by viruses; Cold is caused only by anaphylaxis",
+          "There is no hemodynamic difference between them"
+        ],
+        correct: 1,
+        hint: "Warm is the early high-CO phase; cold is the late failing phase.",
+        explanation: "Hyperdynamic (warm) septic shock shows ↑CO, tachycardia, warm dry skin, and early capillary leak. Prolonged sepsis leads to hypodynamic (cold) septic shock with ↓CO, vasoconstriction, ATN/anuria, shock lung, and myocardial ischemia."
+      },
+      {
+        id: 33,
+        difficulty: "Easy",
+        stem: "Sepsis is formally defined in the lecture as:",
+        options: [
+          "SIRS without any infection",
+          "Suspected source of infection + SIRS present",
+          "Hypotension persisting despite adequate fluid resuscitation",
+          "Isolated bacteraemia with normal vitals"
+        ],
+        correct: 1,
+        hint: "Distinguish Sepsis from Septic Shock.",
+        explanation: "Sepsis = suspected source of infection + SIRS. Septic shock = sepsis-induced hypotension persisting despite adequate fluid resuscitation."
+      },
+      {
+        id: 34,
+        difficulty: "Moderate",
+        stem: "Which of the following is NOT listed as a blood substitute to use until cross-matching is completed?",
+        options: ["Albumin", "Dextran", "Gelatin", "Fresh frozen plasma (FFP)"],
+        correct: 3,
+        hint: "One of these is a clotting-factor plasma product requiring group compatibility.",
+        explanation: "The lecture lists albumin, dextran, and gelatin as blood substitutes until cross-match is done."
+      },
+      {
+        id: 35,
+        difficulty: "Hard",
+        stem: "According to the lecture, 'massive blood transfusion' is indicated by the annotation on slide 15 as:",
+        options: [
+          "2 units in 1 week",
+          "6 units during 24 hours (note: blood must be warmed!)",
+          "1 unit in 4 hours",
+          "50 mL platelet concentrate"
+        ],
+        correct: 1,
+        hint: "Remember the slide annotation count per 24h.",
+        explanation: "The slide annotation defines massive blood transfusion around 6 units during 24 hours and stresses warming blood to prevent cardiac arrest from cold blood."
+      },
+      {
+        id: 36,
+        difficulty: "Moderate",
+        stem: "In Class I haemorrhage (up to 750 mL / up to 15%), urine output and capillary refill are:",
+        options: [
+          "UOP 10–20 mL/hr, cap refill > 2 sec",
+          "UOP > 30 mL/hr, cap refill normal (≤ 2 sec)",
+          "UOP < 10 mL/hr, nil cap refill",
+          "Anuric, pale/cold"
+        ],
+        correct: 1,
+        hint: "Mildest class—compensation preserves perfusion.",
+        explanation: "Class I haemorrhage maintains normal BP, HR <100, UOP >30 mL/hr, normal cap refill, normal skin colour, and alert status."
+      },
+      {
+        id: 37,
+        difficulty: "Hell",
+        stem: "Which combination shifts the oxyhaemoglobin dissociation curve to the RIGHT (reducing affinity and improving peripheral tissue O2 delivery)?",
+        options: [
+          "Decreased temp, decreased 2,3-DPG, decreased [H+], CO",
+          "Increased temp, increased 2,3-DPG, increased [H+]",
+          "Decreased temp, increased [H+], CO",
+          "Increased 2,3-DPG, decreased temp, decreased [H+]"
+        ],
+        correct: 1,
+        hint: "Exercising/acidotic/febrile tissues need oxygen unloaded.",
+        explanation: "Right shift (reduced O2 affinity) is driven by ↑temp, ↑2,3-DPG, and ↑[H+] (acidosis)."
+      },
+      {
+        id: 38,
+        difficulty: "Easy",
+        stem: "In hypovolaemic shock, the immediate first-aid positioning to increase venous return is:",
+        options: [
+          "High Fowler's (sitting upright)",
+          "Lower the head and elevate the feet",
+          "Prone position",
+          "Left lateral decubitus"
+        ],
+        correct: 1,
+        hint: "Gravity helps return blood to the heart.",
+        explanation: "Lowering the head and elevating the feet increases venous return (Trendelenburg/leg elevation)."
+      },
+      {
+        id: 39,
+        difficulty: "Moderate",
+        stem: "Which of the following is a listed cause of cardiogenic shock via mechanical factors?",
+        options: [
+          "Acute extensive MI",
+          "Pneumothorax or pericardial tamponade",
+          "Severe myocarditis",
+          "Arrhythmias"
+        ],
+        correct: 1,
+        hint: "External compression/impediment to pumping rather than intrinsic muscle failure.",
+        explanation: "Mechanical causes include pneumothorax and pericardial tamponade; primary pump failure causes include MI and arrhythmias."
+      },
+      {
+        id: 40,
+        difficulty: "Hard",
+        stem: "Which late renal and pulmonary complications occur in prolonged hypovolaemic hypodynamic (cold) septic shock?",
+        options: [
+          "Nephrotic syndrome and asthma",
+          "Acute renal tubular necrosis (anuria) and shock lung syndrome",
+          "Polyuria and pneumothorax",
+          "Renal calculi and pleural effusion only"
+        ],
+        correct: 1,
+        hint: "End-organ ischemic damage in prolonged cold septic shock.",
+        explanation: "Prolonged cold septic shock leads to acute renal tubular necrosis with anuria, shock lung syndrome, myocardial ischaemia, and brain death."
+      }
+    ];
+
+    const DIFFICULTIES = ["All", "Easy", "Moderate", "Hard", "Hell"];
+    const STATUSES = ["All", "Unanswered", "Correct", "Wrong"];
+
+    let state = {
+      answers: {},       // { [questionId]: selectedOptionIndex }
+      currentIndex: 0,   // index in QUESTIONS (0..39)
+      viewMode: "single", // "single" | "all"
+      diffFilter: "All",
+      statusFilter: "All",
+      hintsOpen: {}      // { [questionId]: boolean }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers || {};
+          state.currentIndex = typeof parsed.currentIndex === "number" ? Math.min(Math.max(0, parsed.currentIndex), QUESTIONS.length - 1) : 0;
+          state.viewMode = parsed.viewMode === "all" ? "all" : "single";
+          state.diffFilter = DIFFICULTIES.includes(parsed.diffFilter) ? parsed.diffFilter : "All";
+          state.statusFilter = STATUSES.includes(parsed.statusFilter) ? parsed.statusFilter : "All";
+        }
+      } catch (e) {
+        console.warn("Could not load saved quiz progress:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const correctCount = QUESTIONS.reduce((acc, q) => acc + (state.answers[q.id] === q.correct ? 1 : 0), 0);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          currentIndex: state.currentIndex,
+          viewMode: state.viewMode,
+          diffFilter: state.diffFilter,
+          statusFilter: state.statusFilter,
+          score: correctCount
+        }));
+      } catch (e) {
+        console.warn("Could not save quiz progress:", e);
+      }
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.diffFilter !== "All" && q.difficulty !== state.diffFilter) return false;
+        const ans = state.answers[q.id];
+        if (state.statusFilter === "Unanswered" && ans !== undefined) return false;
+        if (state.statusFilter === "Correct" && ans !== q.correct) return false;
+        if (state.statusFilter === "Wrong" && (ans === undefined || ans === q.correct)) return false;
+        return true;
+      });
+    }
+
+    function getBadgeClass(diff) {
+      return "badge-" + diff.toLowerCase();
+    }
+
+    function updateHeaderAndProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      const correctCount = QUESTIONS.reduce((acc, q) => acc + (state.answers[q.id] === q.correct ? 1 : 0), 0);
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+      document.getElementById("headerScore").textContent = correctCount;
+      document.getElementById("headerAnswered").textContent = answeredCount;
+      document.getElementById("progressText").textContent = `${answeredCount} of ${QUESTIONS.length} answered`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const filtered = getFilteredQuestions();
+      document.getElementById("filterBtnLabel").textContent =
+        state.diffFilter === "All" && state.statusFilter === "All"
+          ? `Filter / Jump (${QUESTIONS.length})`
+          : `Filter / Jump (${filtered.length}/${QUESTIONS.length})`;
+
+      const singleBtn = document.getElementById("modeSingleBtn");
+      const allBtn = document.getElementById("modeAllBtn");
+      if (state.viewMode === "single") {
+        singleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#1d212b] text-white";
+        allBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-zinc-200";
+      } else {
+        allBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-[#1d212b] text-white";
+        singleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-zinc-200";
+      }
+    }
+
+    function renderFiltersAndJump() {
+      const diffEl = document.getElementById("difficultyFilters");
+      diffEl.innerHTML = "";
+      DIFFICULTIES.forEach((d) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.diffFilter === d;
+        btn.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+          active ? "bg-white text-[#0d0f12] border-white" : "bg-[#0d0f12] text-zinc-300 border-[#272c36] hover:border-zinc-500"
+        }`;
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+          state.diffFilter = d;
+          const filtered = getFilteredQuestions();
+          if (filtered.length > 0 && !filtered.some((q) => QUESTIONS.indexOf(q) === state.currentIndex)) {
+            state.currentIndex = QUESTIONS.indexOf(filtered[0]);
+          }
+          saveState();
+          renderAll();
+        });
+        diffEl.appendChild(btn);
+      });
+
+      const statusEl = document.getElementById("statusFilters");
+      statusEl.innerHTML = "";
+      STATUSES.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.statusFilter === s;
+        btn.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+          active ? "bg-white text-[#0d0f12] border-white" : "bg-[#0d0f12] text-zinc-300 border-[#272c36] hover:border-zinc-500"
+        }`;
+        btn.textContent = s;
+        btn.addEventListener("click", () => {
+          state.statusFilter = s;
+          const filtered = getFilteredQuestions();
+          if (filtered.length > 0 && !filtered.some((q) => QUESTIONS.indexOf(q) === state.currentIndex)) {
+            state.currentIndex = QUESTIONS.indexOf(filtered[0]);
+          }
+          saveState();
+          renderAll();
+        });
+        statusEl.appendChild(btn);
+      });
+
+      const jumpGrid = document.getElementById("jumpGrid");
+      jumpGrid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const ans = state.answers[q.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let colorCls = "bg-[#0d0f12] border-[#272c36] text-zinc-400 hover:text-white hover:border-zinc-500";
+        if (ans !== undefined) {
+          colorCls = ans === q.correct
+            ? "bg-[#22c55e]/20 border-[#22c55e]/60 text-[#4ade80]"
+            : "bg-[#ef4444]/20 border-[#ef4444]/60 text-[#f87171]";
+        }
+        const activeRing = state.viewMode === "single" && idx === state.currentIndex ? "ring-2 ring-white ring-offset-1 ring-offset-[#161920]" : "";
+        btn.className = `h-8 rounded-lg border text-[11px] font-bold flex items-center justify-center transition cursor-pointer ${colorCls} ${activeRing}`;
+        btn.textContent = q.id;
+        btn.title = `Q${q.id} (${q.difficulty})`;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          saveState();
+          if (state.viewMode === "single") {
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            const cardEl = document.getElementById(`qcard-${q.id}`);
+            if (cardEl) {
+              cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              // If hidden by filter, reset filters and scroll
+              state.diffFilter = "All";
+              state.statusFilter = "All";
+              saveState();
+              renderAll();
+              setTimeout(() => {
+                const el = document.getElementById(`qcard-${q.id}`);
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+              }, 50);
+            }
+          }
+        });
+        jumpGrid.appendChild(btn);
+      });
+    }
+
+    function buildQuestionCard(q) {
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+      const hintOpen = !!state.hintsOpen[q.id];
+
+      const card = document.createElement("article");
+      card.id = `qcard-${q.id}`;
+      card.className = "bg-[#161920] border border-[#272c36] rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shadow-md animate-in";
+
+      // Top bar
+      const topBar = document.createElement("div");
+      topBar.className = "flex items-center justify-between gap-2";
+
+      const leftMeta = document.createElement("div");
+      leftMeta.className = "flex items-center gap-2";
+      leftMeta.innerHTML = `
+        <span class="text-xs font-bold text-zinc-400">Q${q.id}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide ${getBadgeClass(q.difficulty)}">${q.difficulty}</span>
+      `;
+
+      const hintBtn = document.createElement("button");
+      hintBtn.type = "button";
+      hintBtn.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+        hintOpen
+          ? "bg-amber-500/20 border-amber-500/45 text-amber-300"
+          : "bg-[#0d0f12] border-[#272c36] text-zinc-400 hover:text-amber-300 hover:border-amber-500/40"
+      }`;
+      hintBtn.innerHTML = `<span>💡</span><span>${hintOpen ? "Hide Hint" : "Hint"}</span>`;
+      hintBtn.addEventListener("click", () => {
+        state.hintsOpen[q.id] = !state.hintsOpen[q.id];
+        renderAll();
+      });
+
+      topBar.appendChild(leftMeta);
+      topBar.appendChild(hintBtn);
+      card.appendChild(topBar);
+
+      // Stem
+      const stem = document.createElement("h2");
+      stem.className = "text-[15px] sm:text-base font-medium leading-relaxed text-zinc-100 m-0";
+      stem.textContent = q.stem;
+      card.appendChild(stem);
+
+      // Hint box
+      if (hintOpen) {
+        const hintBox = document.createElement("div");
+        hintBox.className = "bg-amber-500/10 border border-amber-500/35 rounded-xl px-3.5 py-2.5 text-xs text-amber-200 leading-relaxed";
+        hintBox.textContent = `Hint: ${q.hint}`;
+        card.appendChild(hintBox);
+      }
+
+      // Options
+      const optsWrap = document.createElement("div");
+      optsWrap.className = "flex flex-col gap-2.5";
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let extraCls = "";
+        let circleHtml = "";
+        let circleCls = "border-zinc-500";
+
+        if (isAnswered) {
+          if (optIdx === q.correct) {
+            extraCls = "option-correct";
+            circleCls = "bg-[#22c55e] border-[#22c55e] text-white";
+            circleHtml = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+          } else if (optIdx === chosen && chosen !== q.correct) {
+            extraCls = "option-wrong";
+            circleCls = "bg-[#ef4444] border-[#ef4444] text-white";
+            circleHtml = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+          } else {
+            extraCls = "option-dim";
+          }
+        }
+
+        btn.className = `option-btn w-full text-left rounded-xl px-3.5 py-3 flex items-start gap-3 text-sm leading-snug text-zinc-100 ${isAnswered ? "cursor-default" : "cursor-pointer"} ${extraCls}`;
+        btn.innerHTML = `
+          <span class="w-5 h-5 mt-0.5 rounded-full border-2 shrink-0 flex items-center justify-center ${circleCls}">${circleHtml}</span>
+          <span class="flex-1"><strong class="text-zinc-400 mr-1.5">${LETTERS[optIdx]}.</strong>${optText}</span>
+        `;
+
+        if (!isAnswered) {
+          btn.addEventListener("click", () => {
+            state.answers[q.id] = optIdx;
+            saveState();
+            renderAll();
+          });
+        }
+
+        optsWrap.appendChild(btn);
+      });
+
+      card.appendChild(optsWrap);
+
+      // Explanation box (shown when answered)
+      if (isAnswered) {
+        const isCorrect = chosen === q.correct;
+        const expBox = document.createElement("div");
+        expBox.className = "bg-[#0d0f12] border border-[#272c36] rounded-xl p-3.5 flex flex-col gap-2 animate-in";
+        expBox.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+              isCorrect
+                ? "bg-[#22c55e]/15 text-[#4ade80] border border-[#22c55e]/40"
+                : "bg-[#ef4444]/15 text-[#f87171] border border-[#ef4444]/40"
+            }">${isCorrect ? "Correct!" : "Incorrect"}</span>
+            <span class="text-xs font-semibold text-zinc-200">Answer: ${LETTERS[q.correct]}. ${q.options[q.correct]}</span>
+          </div>
+          <p class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed m-0">${q.explanation}</p>
+        `;
+        card.appendChild(expBox);
+      }
+
+      return card;
+    }
+
+    function renderAll() {
+      updateHeaderAndProgress();
+      renderFiltersAndJump();
+
+      const container = document.getElementById("cardsContainer");
+      const singleNavBar = document.getElementById("singleNavBar");
+      const emptyNotice = document.getElementById("emptyFilterNotice");
+
+      const filtered = getFilteredQuestions();
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyNotice.classList.remove("hidden");
+        emptyNotice.classList.add("flex");
+        singleNavBar.classList.add("hidden");
+        return;
+      }
+
+      emptyNotice.classList.add("hidden");
+      emptyNotice.classList.remove("flex");
+
+      if (state.viewMode === "single") {
+        // Ensure currentIndex points to a visible filtered question
+        let pos = filtered.findIndex((q) => QUESTIONS.indexOf(q) === state.currentIndex);
+        if (pos === -1) {
+          pos = 0;
+          state.currentIndex = QUESTIONS.indexOf(filtered[0]);
+        }
+        const q = filtered[pos];
+        container.appendChild(buildQuestionCard(q));
+
+        singleNavBar.classList.remove("hidden");
+        document.getElementById("singleCounter").textContent =
+          state.diffFilter === "All" && state.statusFilter === "All"
+            ? `${pos + 1} / ${filtered.length}`
+            : `Filtered ${pos + 1} / ${filtered.length} (Q${q.id})`;
+
+        document.getElementById("prevBtn").disabled = pos === 0;
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.disabled = false;
+        nextBtn.textContent = pos === filtered.length - 1 ? "Finish / Results" : "Next →";
+      } else {
+        singleNavBar.classList.add("hidden");
+        filtered.forEach((q) => container.appendChild(buildQuestionCard(q)));
+      }
+    }
+
+    function openResultsModal() {
+      const answeredCount = Object.keys(state.answers).length;
+      const correctCount = QUESTIONS.reduce((acc, q) => acc + (state.answers[q.id] === q.correct ? 1 : 0), 0);
+      const pct = answeredCount === 0 ? 0 : Math.round((correctCount / answeredCount) * 100);
+      const totalPct = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      document.getElementById("modalPct").textContent = `${totalPct}%`;
+      document.getElementById("modalScore").textContent = correctCount;
+      document.getElementById("modalAnswered").textContent = answeredCount;
+      document.getElementById("modalUnanswered").textContent = QUESTIONS.length - answeredCount;
+
+      const verdictEl = document.getElementById("modalVerdict");
+      if (answeredCount === 0) verdictEl.textContent = "Start answering to track accuracy.";
+      else if (pct >= 85) verdictEl.textContent = "Outstanding surgery mastery!";
+      else if (pct >= 65) verdictEl.textContent = "Solid performance — review missed cards.";
+      else verdictEl.textContent = "Keep drilling the lecture notes!";
+
+      const tiers = ["Easy", "Moderate", "Hard", "Hell"];
+      const breakdownEl = document.getElementById("modalBreakdown");
+      breakdownEl.innerHTML = "";
+
+      tiers.forEach((t) => {
+        const subset = QUESTIONS.filter((q) => q.difficulty === t);
+        const right = subset.filter((q) => state.answers[q.id] === q.correct).length;
+        const div = document.createElement("div");
+        div.className = "bg-[#0d0f12] border border-[#272c36] rounded-xl p-3 flex flex-col items-center gap-1";
+        div.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${getBadgeClass(t)}">${t}</span>
+          <span class="text-sm font-bold text-white">${right} / ${subset.length}</span>
+        `;
+        breakdownEl.appendChild(div);
+      });
+
+      document.getElementById("resultsModal").classList.remove("hidden");
+    }
+
+    // Event bindings
+    document.getElementById("modeSingleBtn").addEventListener("click", () => {
+      state.viewMode = "single";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("modeAllBtn").addEventListener("click", () => {
+      state.viewMode = "all";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("toggleFilterBtn").addEventListener("click", () => {
+      const panel = document.getElementById("filterJumpPanel");
+      const isHidden = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !isHidden);
+      panel.classList.toggle("flex", isHidden);
+    });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      state.diffFilter = "All";
+      state.statusFilter = "All";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      const pos = filtered.findIndex((q) => QUESTIONS.indexOf(q) === state.currentIndex);
+      if (pos > 0) {
+        state.currentIndex = QUESTIONS.indexOf(filtered[pos - 1]);
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      const pos = filtered.findIndex((q) => QUESTIONS.indexOf(q) === state.currentIndex);
+      if (pos < filtered.length - 1) {
+        state.currentIndex = QUESTIONS.indexOf(filtered[pos + 1]);
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        openResultsModal();
+      }
+    });
+
+    document.getElementById("openResultsBtn").addEventListener("click", openResultsModal);
+    document.getElementById("closeResultsBtn").addEventListener("click", () => {
+      document.getElementById("resultsModal").classList.add("hidden");
+    });
+    document.getElementById("modalContinueBtn").addEventListener("click", () => {
+      document.getElementById("resultsModal").classList.add("hidden");
+    });
+    document.getElementById("modalReviewWrongBtn").addEventListener("click", () => {
+      document.getElementById("resultsModal").classList.add("hidden");
+      state.diffFilter = "All";
+      state.statusFilter = "Wrong";
+      state.viewMode = "all";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("resetTriggerBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("hidden");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.add("hidden");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.diffFilter = "All";
+      state.statusFilter = "All";
+      state.hintsOpen = {};
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("resetModal").classList.add("hidden");
+      renderAll();
+    });
+
+    // Init
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
